@@ -1,0 +1,12 @@
+Loaded 517,004 games
+  50,000 games done
+  100,000 games done
+  150,000 games done
+  200,000 games done
+  250,000 games done
+  300,000 games done
+  350,000 games done
+  400,000 games done
+  450,000 games done
+  500,000 games done
+Wrote 1,034,008 rows x 34 columns to C:\Users\joshi\Desktop\College\Sem 5\ML\ML Chess Project\data\features.csv.gz
