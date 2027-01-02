@@ -1,4 +1,4 @@
-# Run from the project root: .venv\Scripts\python.exe submission\code\<script>.py
+# Run from the project root: .venv\Scripts\python.exe experiments\<script>.py
 """Hyperparameter tuning with 3-fold GroupKFold cross-validation (by game),
 on a sample of the training split only. The test split is touched once,
 at the end, to score the tuned models. Reuses train.py's split, features
@@ -39,7 +39,7 @@ gb_space=dict(n_estimators=[400,800,1200],learning_rate=[0.03,0.05,0.1],max_dept
 gb_cfgs=[{"n_estimators":800,"learning_rate":0.05,"max_depth":8,"min_child_weight":20,"subsample":0.8,"colsample_bytree":0.8}]+[{k:rng.choice(v) for k,v in gb_space.items()} for _ in range(9)]
 for p in gb_cfgs:
     t=time.time(); s=cv_mae(lambda: gb(p)); out["gradient_boosting"].append({**p,"cv_mae":s[0],"cv_std":s[1]}); print("gb",p,s,round(time.time()-t),flush=True)
-json.dump(out,open("tuning_results.json","w"),indent=1)
+json.dump(out,open("experiments/tuning_results.json","w"),indent=1)
 best={k:min(out[k],key=lambda r:r["cv_mae"]) for k in ["ridge","random_forest","gradient_boosting"]}
 print("BEST",best,flush=True)
 strip=lambda r:{k:v for k,v in r.items() if k not in("cv_mae","cv_std")}
@@ -47,5 +47,5 @@ final={}
 for name,make in [("ridge",lambda:ridge(best["ridge"]["alpha"])),("random_forest",lambda:rf(strip(best["random_forest"]),300)),("gradient_boosting",lambda:gb(strip(best["gradient_boosting"])))]:
     t=time.time(); m=make(); m.fit(train,train[T.TARGET]); pr=m.predict(test); s=T.scores(test[T.TARGET],pr); s["seconds"]=round(time.time()-t); final[name]=s; print("TEST",name,s,flush=True)
 out["best"]=best; out["test_tuned"]=final
-json.dump(out,open("tuning_results.json","w"),indent=1)
+json.dump(out,open("experiments/tuning_results.json","w"),indent=1)
 print("DONE",flush=True)
